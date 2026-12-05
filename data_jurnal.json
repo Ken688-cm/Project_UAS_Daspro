@@ -7,5 +7,14 @@
     "kualitas": 3,
     "stres": 4,
     "catatan": "tidak ada"
+  },
+  "2": {
+    "tanggal": "2026-11-23",
+    "jam_tidur": "23:00",
+    "jam_bangun": "05:00",
+    "durasi": 6.0,
+    "kualitas": 3,
+    "stres": 7,
+    "catatan": "-"
   }
 }
