@@ -141,7 +141,7 @@ def ringkasan():
 
 def hapus_catatan():
     data = data_terurut()
-    
+
     tampilkan_data()
     menu = {
         "1": ("Tambah catatan", tambah_catatan),
@@ -150,3 +150,17 @@ def hapus_catatan():
         "4": ("Hapus catatan", hapus_catatan),
     }
 
+while True:
+        print("\n=== WELLNESS TRACKER: Tidur & Stres ===")
+        for k, (nama, _) in menu.items():
+            print(f"{k}. {nama}")
+        print("0. Keluar")
+        pilihan = input("Pilih menu: ").strip()
+
+        if pilihan == "0":
+            print("Sampai jumpa, jaga kesehatanmu!")
+            break
+        if pilihan in menu:
+            menu[pilihan][1]()
+        else:
+            print("Pilihan tidak valid.")
