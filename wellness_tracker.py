@@ -115,3 +115,7 @@ def tampilkan_data():
     for i, (_, d) in enumerate(data, 1):
         print(f"{i:<4}{d['tanggal']:<12}{d['jam_tidur']:<7}{d['jam_bangun']:<8}"
               f"{d['durasi']:<8}{d['kualitas']:<9}{d['stres']:<6}{d['catatan']}")
+
+def lihat_catatan():
+    print("\nSemua Catatan")
+    tampilkan_data()
