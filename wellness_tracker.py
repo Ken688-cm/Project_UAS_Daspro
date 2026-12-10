@@ -82,3 +82,25 @@ def saran(rata_tidur, rata_stres):
     if rata_tidur < 6 and rata_stres >= 7:
         hasil.append("Kurang tidur + stres tinggi. Jika berlangsung lama, pertimbangkan konsultasi ke tenaga profesional.")
     return hasil
+
+def tambah_catatan():
+    print("\n--- Tambah Catatan ---")
+    tanggal = input_tanggal()
+    jam_tidur = input_jam("Jam tidur (HH:MM)  : ")
+    jam_bangun = input_jam("Jam bangun (HH:MM) : ")
+    kualitas = input_angka("Kualitas tidur (1-5)  : ", 1, 5)
+    stres = input_angka("Tingkat stres (1-10) : ", 1, 10)
+    catatan = input("Catatan (opsional)   : ").strip()
+
+    durasi = hitung_durasi(jam_tidur, jam_bangun)
+    jurnal[id_baru()] = {
+        "tanggal": tanggal,
+        "jam_tidur": jam_tidur,
+        "jam_bangun": jam_bangun,
+        "durasi": durasi,
+        "kualitas": kualitas,
+        "stres": stres,
+        "catatan": catatan,
+    }
+    simpan_data()
+    print(f"Tersimpan! Durasi tidur: {durasi} jam.")
