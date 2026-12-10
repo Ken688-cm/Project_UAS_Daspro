@@ -119,3 +119,13 @@ def tampilkan_data():
 def lihat_catatan():
     print("\nSemua Catatan")
     tampilkan_data()
+
+def ringkasan():
+    data = data_terurut()
+    if not data:
+        print("\nBelum ada data untuk diringkas.")
+        return
+    terakhir = [d for _, d in data[-7:]]  # 7 catatan terakhir
+    rata_tidur = sum(d["durasi"] for d in terakhir) / len(terakhir)
+    rata_kualitas = sum(d["kualitas"] for d in terakhir) / len(terakhir)
+    rata_stres = sum(d["stres"] for d in terakhir) / len(terakhir)
