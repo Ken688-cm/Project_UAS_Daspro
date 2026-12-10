@@ -105,3 +105,13 @@ def tambah_catatan():
     simpan_data()
     print(f"Tersimpan! Durasi tidur: {durasi} jam.")
 
+def tampilkan_data():
+    data = data_terurut()
+    if not data:
+        print("\nBelum ada catatan.")
+        return
+    print(f"\n{'No':<4}{'Tanggal':<12}{'Tidur':<7}{'Bangun':<8}{'Durasi':<8}{'Kualitas':<9}{'Stres':<6}Catatan")
+    print("-" * 70)
+    for i, (_, d) in enumerate(data, 1):
+        print(f"{i:<4}{d['tanggal']:<12}{d['jam_tidur']:<7}{d['jam_bangun']:<8}"
+              f"{d['durasi']:<8}{d['kualitas']:<9}{d['stres']:<6}{d['catatan']}")
