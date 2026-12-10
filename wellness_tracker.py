@@ -43,3 +43,14 @@ def input_jam(pesan):
             return teks
         except ValueError:
             print("  Format harus HH:MM, contoh 23:30")
+
+def input_tanggal():
+    while True:
+        teks = input("Tanggal (YYYY-MM-DD, kosongkan = hari ini): ").strip()
+        if not teks:
+            return datetime.now().strftime("%Y-%m-%d")
+        try:
+            datetime.strptime(teks, "%Y-%m-%d")
+            return teks
+        except ValueError:
+            print("  Format harus YYYY-MM-DD, contoh 2026-11-16")
