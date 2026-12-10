@@ -142,3 +142,11 @@ def ringkasan():
 def hapus_catatan():
     data = data_terurut()
     tampilkan_data()
+    if not data:
+        return
+    nomor = input_angka("\nNomor yang dihapus (0 = batal): ", 0, len(data))
+    if nomor == 0:
+        return
+    del jurnal[data[nomor - 1][0]]
+    simpan_data()
+    print("Catatan dihapus.")
