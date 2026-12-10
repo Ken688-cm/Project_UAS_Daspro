@@ -55,3 +55,11 @@ def input_tanggal():
         except ValueError:
             print("  Format harus YYYY-MM-DD, contoh 2026-11-16")
 
+def hitung_durasi(jam_tidur, jam_bangun):
+    """Hitung durasi tidur (jam), aman untuk tidur melewati tengah malam."""
+    t = datetime.strptime(jam_tidur, "%H:%M")
+    b = datetime.strptime(jam_bangun, "%H:%M")
+    if b <= t:
+        b += timedelta(days=1)
+    return round((b - t).total_seconds() / 3600, 1)
+
