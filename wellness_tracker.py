@@ -105,6 +105,7 @@ def tambah_catatan():
     simpan_data()
     print(f"Tersimpan! Durasi tidur: {durasi} jam.")
 
+
 def tampilkan_data():
     data = data_terurut()
     if not data:
@@ -116,9 +117,11 @@ def tampilkan_data():
         print(f"{i:<4}{d['tanggal']:<12}{d['jam_tidur']:<7}{d['jam_bangun']:<8}"
               f"{d['durasi']:<8}{d['kualitas']:<9}{d['stres']:<6}{d['catatan']}")
 
+
 def lihat_catatan():
     print("\nSemua Catatan")
     tampilkan_data()
+
 
 def ringkasan():
     data = data_terurut()
@@ -139,10 +142,22 @@ def ringkasan():
         print(f"  - {s}")
     print("\n(Catatan: ini hanya panduan umum, bukan diagnosis medis.)")
 
+
 def hapus_catatan():
     data = data_terurut()
-
     tampilkan_data()
+    if not data:
+        return
+    nomor = input_angka("\nNomor yang dihapus (0 = batal): ", 0, len(data))
+    if nomor == 0:
+        return
+    del jurnal[data[nomor - 1][0]]
+    simpan_data()
+    print("Catatan dihapus.")
+
+def main():
+    muat_data()
+
     menu = {
         "1": ("Tambah catatan", tambah_catatan),
         "2": ("Lihat semua catatan", lihat_catatan),
@@ -150,7 +165,7 @@ def hapus_catatan():
         "4": ("Hapus catatan", hapus_catatan),
     }
 
-while True:
+    while True:
         print("\n=== WELLNESS TRACKER: Tidur & Stres ===")
         for k, (nama, _) in menu.items():
             print(f"{k}. {nama}")
@@ -164,6 +179,7 @@ while True:
             menu[pilihan][1]()
         else:
             print("Pilihan tidak valid.")
+
 
 if __name__ == "__main__":
     main()
