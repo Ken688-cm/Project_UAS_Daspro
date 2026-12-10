@@ -129,3 +129,12 @@ def ringkasan():
     rata_tidur = sum(d["durasi"] for d in terakhir) / len(terakhir)
     rata_kualitas = sum(d["kualitas"] for d in terakhir) / len(terakhir)
     rata_stres = sum(d["stres"] for d in terakhir) / len(terakhir)
+
+    print(f"\n--- Ringkasan {len(terakhir)} Catatan Terakhir ---")
+    print(f"Rata-rata durasi tidur  : {rata_tidur:.1f} jam")
+    print(f"Rata-rata kualitas tidur: {rata_kualitas:.1f} / 5")
+    print(f"Rata-rata tingkat stres : {rata_stres:.1f} / 10")
+    print("\nSaran:")
+    for s in saran(rata_tidur, rata_stres):
+        print(f"  - {s}")
+    print("\n(Catatan: ini hanya panduan umum, bukan diagnosis medis.)")
