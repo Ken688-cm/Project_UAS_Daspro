@@ -138,3 +138,7 @@ def ringkasan():
     for s in saran(rata_tidur, rata_stres):
         print(f"  - {s}")
     print("\n(Catatan: ini hanya panduan umum, bukan diagnosis medis.)")
+
+def hapus_catatan():
+    data = data_terurut()
+    tampilkan_data()
