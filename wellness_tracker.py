@@ -55,30 +55,3 @@ def input_tanggal():
         except ValueError:
             print("  Format harus YYYY-MM-DD, contoh 2026-11-16")
 
-def hitung_durasi(jam_tidur, jam_bangun):
-    """Hitung durasi tidur (jam), aman untuk tidur melewati tengah malam."""
-    t = datetime.strptime(jam_tidur, "%H:%M")
-    b = datetime.strptime(jam_bangun, "%H:%M")
-    if b <= t:
-        b += timedelta(days=1)
-    return round((b - t).total_seconds() / 3600, 1)
-
-def saran(rata_tidur, rata_stres):
-    hasil = []
-    if rata_tidur < 6:
-        hasil.append("Tidurmu kurang. Usahakan 7-9 jam per malam.")
-    elif rata_tidur <= 9:
-        hasil.append("Durasi tidurmu sudah ideal, pertahankan!")
-    else:
-        hasil.append("Tidurmu cukup panjang. Coba jaga jadwal tidur tetap teratur.")
-
-    if rata_stres >= 7:
-        hasil.append("Stres tinggi. Coba olahraga ringan, napas dalam, atau cerita ke orang terdekat.")
-    elif rata_stres >= 4:
-        hasil.append("Stres sedang. Sempatkan waktu istirahat dan aktivitas yang kamu suka.")
-    else:
-        hasil.append("Stres rendah. Bagus, tetap jaga keseimbangan harianmu.")
-
-    if rata_tidur < 6 and rata_stres >= 7:
-        hasil.append("Kurang tidur + stres tinggi. Jika berlangsung lama, pertimbangkan konsultasi ke tenaga profesional.")
-    return hasil
