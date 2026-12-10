@@ -21,25 +21,3 @@ def id_baru():
         return "1"
     return str(max(int(k) for k in jurnal) + 1)
 
-def data_terurut():
-    """Kembalikan list (id, data) diurutkan dari tanggal terlama."""
-    return sorted(jurnal.items(), key=lambda item: item[1]["tanggal"])
-
-def input_angka(pesan, minimal, maksimal):
-    while True:
-        try:
-            nilai = int(input(pesan))
-            if minimal <= nilai <= maksimal:
-                return nilai
-        except ValueError:
-            pass
-        print(f"  Masukkan angka {minimal}-{maksimal}.")
-
-def input_jam(pesan):
-    while True:
-        teks = input(pesan).strip()
-        try:
-            datetime.strptime(teks, "%H:%M")
-            return teks
-        except ValueError:
-            print("  Format harus HH:MM, contoh 23:30")
